@@ -1,151 +1,27 @@
-# Daniel Oquelis - Portfolio Website
+# Daniel Oquelis — Portfolio
 
-A modern, highly interactive portfolio website featuring a **macOS-style dock navigation** with glassmorphism design and smooth animations.
+A mobile-first React, TypeScript, and Vite site for XR competition highlights, open-source tools, and web projects. It uses a locally bundled Geist variable font, Lucide icons, and CSS for layout and motion.
 
-## Features
+## Development
 
-- **macOS-Style Dock Navigation**: Fixed bottom dock with icon magnification effects using Framer Motion
-- **Smooth Scroll Navigation**: IntersectionObserver tracking active sections with hash-based URLs
-- **Glassmorphism Design**: Modern glass effect with backdrop blur and orange (#FF8B4D) accents
-- **Dark Theme**: Professional dark theme optimized for tech portfolio showcases
-- **Fully Responsive**: Mobile-first design that works beautifully on all devices
-- **Accessible**: ARIA labels, keyboard navigation, and respects prefers-reduced-motion
-- **Performance Optimized**: React 19 with React Compiler for automatic memoization
+Run `yarn install` and `yarn dev` to start the local server.
 
-## Tech Stack
+| Command             | Purpose                                     |
+| ------------------- | ------------------------------------------- |
+| `yarn lint`         | Check TypeScript and React code with ESLint |
+| `yarn format:check` | Check formatting with Prettier              |
+| `yarn build`        | Type-check and build the site into `dist/`  |
+| `yarn preview`      | Serve the production build locally          |
 
-- **React 19** - Latest React with modern features
-- **TypeScript** - Type-safe development
-- **Vite** - Lightning-fast build tool
-- **Tailwind CSS v4** - Modern utility-first CSS framework
-- **Framer Motion** - Powerful animations and transitions
-- **Lucide React** - Beautiful, consistent icons
-- **Yarn PnP** - Fast, reliable package management
+## Updating the portfolio
 
-## Project Structure
-
-```
-src/
-├── components/
-│   ├── dock/              # macOS-style dock navigation
-│   ├── sections/          # Page sections (Hero, About, Projects, Skills, Contact)
-│   ├── shared/            # Reusable components (SectionWrapper, GlassCard, AnimatedText)
-│   └── projects/          # Project-specific components (for future expansion)
-├── hooks/                 # Custom React hooks
-│   ├── useScrollSpy.ts    # Track active section
-│   └── useDockMagnification.ts  # Calculate dock icon magnification
-├── utils/                 # Utility functions
-│   ├── constants.ts       # App constants
-│   └── animations.ts      # Framer Motion variants
-├── data/                  # Content data
-│   ├── projects.ts
-│   ├── skills.ts
-│   └── content.ts
-└── types/                 # TypeScript type definitions
-```
-
-## Getting Started
-
-Install dependencies:
-
-```bash
-yarn install
-```
-
-Start development server:
-
-```bash
-yarn dev
-```
-
-Build for production:
-
-```bash
-yarn build
-```
-
-Preview production build:
-
-```bash
-yarn preview
-```
-
-## Code Quality
-
-Run linting:
-
-```bash
-yarn lint
-```
-
-Format code:
-
-```bash
-yarn format
-```
-
-Check formatting:
-
-```bash
-yarn format:check
-```
-
-## Customization
-
-### Colors
-
-The primary orange color (#FF8B4D) can be customized in `tailwind.config.ts`:
-
-```typescript
-colors: {
-  primary: {
-    500: '#ff8b4d',  // Main brand color
-    // ... other shades
-  }
-}
-```
-
-### Content
-
-Update the following files to customize content:
-
-- `src/data/projects.ts` - Your portfolio projects
-- `src/data/skills.ts` - Your technical skills
-- `src/data/content.ts` - Bio and text content
-
-### Profile Image
-
-Replace `src/assets/dani-profile.png` with your own profile image.
-
-## Sections
-
-1. **Hero** - Landing section with profile image and animated title
-2. **About** - Personal bio and interests
-3. **Projects** - Portfolio showcase (expandable for future features)
-4. **Skills** - Technical skills organized by category
-5. **Contact** - Contact form and social links
-
-## Dock Navigation
-
-The dock navigation features:
-
-- Icon magnification based on mouse proximity
-- Spring physics animations
-- Active state indicators with orange glow
-- Smooth scroll to sections
-- Keyboard accessible
-- Tooltips on hover
-
-## Browser Support
-
-- Chrome/Edge (latest)
-- Firefox (latest)
-- Safari (latest)
+- Add awards to `src/data/highlights.ts` in reverse chronological order. The first entry gets the featured layout. Each entry uses a YouTube video ID, a Devpost project slug, and a local thumbnail from `src/assets/highlights/`. The award badge links to the results announcement when supplied and otherwise opens Devpost.
+- Edit `src/data/projects.ts` to change the repositories and products. Product URLs are optional. A project without a URL stays visible without a link.
+- Each open-source entry includes an icon and fallback star and fork counts. The page refreshes both counts from the public GitHub API.
+- Update the introduction and social links in `src/components/sections/Hero.tsx`. The footer in `src/App.tsx` also displays the email address.
+- Keep the page metadata in `index.html` and the social preview in `public/og.png` in sync with the portfolio.
+- The hero layers use CSS scroll timelines in `src/index.css`. They remain static when reduced motion is enabled or the browser lacks support.
 
 ## License
 
 All rights reserved © 2026 Daniel Oquelis
-
----
-
-Built with ❤️ using React, TypeScript, and Tailwind CSS

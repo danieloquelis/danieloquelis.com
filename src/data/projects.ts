@@ -1,145 +1,99 @@
-import type { Project } from "../types/project.types"
+import {
+  AudioLines,
+  Box,
+  ScanEye,
+  ScanFace,
+  ScreenShare,
+  Speech,
+} from "lucide-react"
+import resume from "@/assets/projects/boominresume-cover.png"
+import reach from "@/assets/projects/boominreach-cover.png"
+import thumbnailed from "@/assets/projects/thumbnailed-cover.png"
+import moments from "@/assets/projects/paintablemoments-cover.png"
 
-import boominResumeCover from "@/assets/projects/boominresume-cover.png"
-import boominReachCover from "@/assets/projects/boominreach-cover.png"
-import thumbnailedCover from "@/assets/projects/thumbnailed-cover.png"
-import paintableMomentsCover from "@/assets/projects/paintablemoments-cover.png"
-
-export const products: Project[] = [
+export const products = [
   {
-    id: "boomin-resume",
-    title: "Boomin'Resume",
-    description:
-      "AI-powered CV tailoring that rewrites your resume to match any job description in seconds.",
-    group: "product",
-    tech: ["Next.js", "TypeScript", "AI"],
-    coverImage: boominResumeCover,
-    links: [{ type: "demo", url: "https://boominresume.com", label: "Visit" }],
+    title: "Boomin’Resume",
+    description: "Tailor a CV to a job description with AI.",
+    image: resume,
+    url: "https://boominresume.com",
   },
   {
-    id: "boomin-reach",
-    title: "Boomin'Reach",
-    description:
-      "Outreach automation that helps you find and connect with the right people at scale.",
-    group: "product",
-    tech: ["Next.js", "TypeScript", "AI"],
-    coverImage: boominReachCover,
-    links: [{ type: "demo", url: "https://boominreach.com", label: "Visit" }],
-  },
-  {
-    id: "thumbnailed",
-    title: "Thumbnailed",
-    description:
-      "We watch the video, you ship the thumbnail — AI-generated YouTube thumbnails straight from your footage.",
-    group: "product",
-    tech: ["Python", "AI", "Computer Vision"],
-    coverImage: thumbnailedCover,
-    links: [{ type: "demo", url: "https://thumbnailed.app", label: "Visit" }],
-  },
-  {
-    id: "paintable-moments",
     title: "PaintableMoments",
-    description:
-      "Custom figurine kits made from your photo — turn a memory into a 3D figurine you paint yourself.",
-    group: "product",
-    tech: ["Next.js", "3D", "E-commerce"],
-    coverImage: paintableMomentsCover,
-    links: [
-      { type: "demo", url: "https://paintablemoments.com", label: "Visit" },
-    ],
+    description: "Turn a photo into a 3D figurine kit to paint at home.",
+    image: moments,
+    url: "https://paintablemoments.com",
+  },
+  {
+    title: "Boomin’Reach",
+    description: "Automate Instagram replies and direct messages.",
+    image: reach,
+  },
+  {
+    title: "Thumbnailed",
+    description: "Generate YouTube thumbnails from video footage.",
+    image: thumbnailed,
   },
 ]
 
-export const openSource: Project[] = [
+export const openSource = [
   {
-    id: "unity-quest-conversational-ai",
+    repo: "Unity-QuestVuforia",
+    title: "Unity Quest Vuforia",
+    description:
+      "Track objects on Quest 3 with a custom camera driver for Vuforia.",
+    icon: Box,
+    stars: 68,
+    forks: 24,
+    tech: "C++",
+  },
+  {
+    repo: "Unity-QuestConversationalAI",
     title: "Unity Quest Conversational AI",
     description:
-      "Unity packages for real-time speech-to-speech conversational AI on Meta Quest headsets, powered by OpenAI and ElevenLabs.",
-    group: "open-source",
-    tech: ["Unity", "C#", "Meta Quest", "OpenAI"],
-    gradient: "from-violet-600 to-fuchsia-500",
-    badge: "🎙️",
-    links: [
-      {
-        type: "github",
-        url: "https://github.com/danieloquelis/Unity-QuestConversationalAI",
-        label: "GitHub",
-      },
-    ],
-    stars: 49,
+      "Add real-time voice conversations to Quest apps with OpenAI and ElevenLabs.",
+    icon: AudioLines,
+    stars: 55,
+    forks: 17,
+    tech: "C#",
   },
   {
-    id: "unity-quest-vision-stream",
+    repo: "Unity-QuestVisionStream",
     title: "Unity Quest Vision Stream",
     description:
-      "Real-time computer vision on Meta Quest using the Passthrough Camera API with WebRTC streaming to external AI inference servers.",
-    group: "open-source",
-    tech: ["Unity", "C#", "Meta Quest 3", "Computer Vision"],
-    gradient: "from-cyan-500 to-blue-600",
-    badge: "👁️",
-    links: [
-      {
-        type: "github",
-        url: "https://github.com/danieloquelis/Unity-QuestVisionStream",
-        label: "GitHub",
-      },
-    ],
-    stars: 46,
+      "Stream the Quest passthrough camera over WebRTC for computer vision.",
+    icon: ScanEye,
+    stars: 50,
+    forks: 9,
+    tech: "C#",
   },
   {
-    id: "rhubarb-lip-sync-wasm",
+    repo: "EasyDemo",
+    title: "EasyDemo",
+    description: "Record and style screen captures on macOS.",
+    icon: ScreenShare,
+    stars: 36,
+    forks: 7,
+    tech: "Swift",
+  },
+  {
+    repo: "rhubarb-lip-sync-wasm",
     title: "Rhubarb Lip Sync WASM",
     description:
-      "WebAssembly port of Rhubarb Lip Sync — automatic mouth animation from audio, optimized for the web with TypeScript support.",
-    group: "open-source",
-    tech: ["WASM", "C", "TypeScript", "Three.js"],
-    gradient: "from-orange-500 to-red-500",
-    badge: "👄",
-    links: [
-      {
-        type: "github",
-        url: "https://github.com/danieloquelis/rhubarb-lip-sync-wasm",
-        label: "GitHub",
-      },
-    ],
-    stars: 29,
+      "Generate mouth animations from speech in the browser using WebAssembly.",
+    icon: Speech,
+    stars: 30,
+    forks: 1,
+    tech: "TypeScript",
   },
   {
-    id: "easy-demo",
-    title: "EasyDemo",
-    description:
-      "A free, open-source screen recorder for macOS — professional-quality, styled recordings without the paywall.",
-    group: "open-source",
-    tech: ["Swift", "macOS"],
-    gradient: "from-slate-500 to-gray-700",
-    badge: "🎬",
-    links: [
-      {
-        type: "github",
-        url: "https://github.com/danieloquelis/EasyDemo",
-        label: "GitHub",
-      },
-    ],
-    stars: 24,
-  },
-  {
-    id: "chat-avatar-ai",
+    repo: "chat-avatar-ai",
     title: "Chat Avatar AI",
-    description:
-      "An interactive 3D avatar chat experience that puts a face to the generative AI models we use every day.",
-    group: "open-source",
-    tech: ["TypeScript", "Three.js", "AI"],
-    gradient: "from-emerald-500 to-teal-600",
-    badge: "🤖",
-    links: [
-      { type: "demo", url: "https://chat-avatar-ai.vercel.app", label: "Demo" },
-      {
-        type: "github",
-        url: "https://github.com/danieloquelis/chat-avatar-ai",
-        label: "GitHub",
-      },
-    ],
-    stars: 9,
+    description: "Talk to a language model through an animated 3D avatar.",
+    icon: ScanFace,
+    stars: 10,
+    forks: 2,
+    tech: "TypeScript",
+    demo: "https://chat-avatar-ai.vercel.app",
   },
 ]
