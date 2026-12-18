@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Fashion Glass · Privacy Policy</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        background: #f6f7f9;
+        color: #1b1d21;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.6;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 48px 24px 80px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0 0 4px;
+      }
+      h2 {
+        font-size: 1.2rem;
+        margin: 40px 0 8px;
+      }
+      h3 {
+        font-size: 1rem;
+        margin: 24px 0 4px;
+      }
+      p,
+      li {
+        font-size: 1rem;
+      }
+      ul {
+        padding-left: 1.3em;
+      }
+      .muted {
+        color: #5b616b;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 8px 0;
+        font-size: 0.95rem;
+      }
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid #dde1e6;
+        padding: 8px 8px 8px 0;
+      }
+      th {
+        font-weight: 600;
+      }
+      a {
+        color: #c2541f;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Fashion Glass Privacy Policy</h1>
+      <p class="muted">Last updated: December 18, 2026</p>
+
+      <p>
+        Fashion Glass is a mixed reality app for Meta Quest 3 and Meta Quest 3S. It turns your own
+        mirror into a virtual mirror: it uses the headset's cameras to see your reflection, shows you
+        wearing other clothes, lets you collect garments from your room into a virtual wardrobe, and
+        offers a voice stylist called Glassy. This policy explains what data the app processes,
+        why, who helps us process it, how long we keep it, and how you can have it deleted.
+      </p>
+
+      <h2>Who is responsible</h2>
+      <p>
+        Fashion Glass is developed and published by Daniel Oquelis, an individual developer based in
+        Germany, who is responsible for the processing of your data (the "data controller").
+        Contact: <a href="mailto:daniel.oquelis@gmail.com">daniel.oquelis@gmail.com</a>.
+      </p>
+
+      <h2>What data the app processes, and why</h2>
+
+      <h3>Your Meta account ID (an app-specific number)</h3>
+      <p>
+        When you open the app, it reads the user ID that Meta gives this app (a number that is only
+        valid for Fashion Glass) and a one-time proof from Meta's Platform SDK. Our server checks the
+        proof with Meta. We use this ID only to let your headset use the app's online features
+        without an account or password, to recognise the same user across sessions, and to prevent
+        abuse of these paid services. We do not read your name, username, email, profile picture or
+        friends.
+      </p>
+
+      <h3>Camera images</h3>
+      <p>
+        With your permission, the app uses the headset's passthrough cameras. Camera pictures are
+        sent to AI services to find your mirror, to recognise garments in your room, to create
+        pictures of those garments, and to answer the stylist. During a virtual try-on, the camera
+        video is streamed to our try-on server, which sends back the restyled video. These images are
+        processed to provide the feature you are using and are not stored on our servers.
+      </p>
+
+      <h3>Your voice</h3>
+      <p>
+        With your permission, the app listens for the wake word "Hey Glassy" on the headset itself.
+        Only after the wake word, what you say is sent to an AI model to answer you, and the
+        stylist's reply text is sent to a speech service to be spoken aloud. We do not store your
+        recordings or the text of what you say on our servers.
+      </p>
+
+      <h3>Approximate location for the weather</h3>
+      <p>
+        So that the stylist can take today's weather into account, the app looks up an approximate
+        location (city level) from your internet address and asks a weather service for the
+        forecast at that place. We do not store your location.
+      </p>
+
+      <h3>Data stored on our server</h3>
+      <ul>
+        <li>
+          A device record: the app-specific Meta user ID, when it was first and last seen, the app
+          version, and whether it is blocked for abuse.
+        </li>
+        <li>
+          Daily usage counts per device: seconds of try-on, number of AI requests and seconds of
+          speech. We use them to keep the service running and to prevent abuse.
+        </li>
+        <li>
+          Simple usage events, such as "app opened", "garment captured", "try-on started" and how
+          long you waited. We use them to understand and improve the app during its beta. They
+          contain no pictures, no audio and nothing you said.
+        </li>
+        <li>
+          Technical request logs (time, address requested, result, duration), kept by our hosting
+          provider for operating the service. Your internet address is used briefly to limit the
+          number of requests and is not stored with your record.
+        </li>
+      </ul>
+
+      <h3>Data that stays on your headset</h3>
+      <p>
+        Your wardrobe (pictures of the garments you collected), the outfit photos you take, the
+        position of your mirror, the stylist's notes about your preferences, and the app's settings
+        and diagnostic logs are stored only on your headset, in the app's storage. Depending on your
+        headset settings, Meta's cloud backup may also keep a copy. Uninstalling the app deletes
+        them from the headset.
+      </p>
+
+      <h2>Who helps us process data</h2>
+      <p>We use the following service providers, only to run the features described above:</p>
+      <table>
+        <tr>
+          <th>Provider</th>
+          <th>What it does</th>
+          <th>Where</th>
+        </tr>
+        <tr>
+          <td>Fly.io, Inc.</td>
+          <td>Hosts our server, which checks your Meta proof and forwards AI and speech requests</td>
+          <td>Germany</td>
+        </tr>
+        <tr>
+          <td>MongoDB, Inc. (MongoDB Atlas)</td>
+          <td>Database for the device record, usage counts and events</td>
+          <td>Germany</td>
+        </tr>
+        <tr>
+          <td>Modal Labs, Inc.</td>
+          <td>Runs our virtual try-on server, which receives the camera video</td>
+          <td>European Economic Area</td>
+        </tr>
+        <tr>
+          <td>Meta Platforms, Inc. (Meta Model API)</td>
+          <td>AI models that receive camera pictures and your voice requests</td>
+          <td>United States</td>
+        </tr>
+        <tr>
+          <td>Hanabi AI Inc. (Fish Audio)</td>
+          <td>Turns the stylist's replies into speech</td>
+          <td>United States</td>
+        </tr>
+        <tr>
+          <td>ipwho.is and Open-Meteo</td>
+          <td>Approximate location from your internet address, and the weather forecast</td>
+          <td>Various</td>
+        </tr>
+      </table>
+      <p>
+        Meta also provides the Platform SDK that confirms your identity, under Meta's own terms and
+        privacy policy. Where data is processed outside the European Economic Area, it is
+        transferred under the safeguards these providers offer, such as the European Commission's
+        standard contractual clauses.
+      </p>
+      <p>
+        We do not sell your data, we do not use it for advertising, and we do not share it with
+        anyone other than the providers above, unless the law requires us to.
+      </p>
+
+      <h2>Legal basis</h2>
+      <p>
+        We process your data to provide the features of the app you choose to use (performance of a
+        contract, Art. 6(1)(b) GDPR), and to keep the service secure, prevent abuse and understand
+        how the beta is used (legitimate interests, Art. 6(1)(f) GDPR). Camera and microphone access
+        are only used after you grant the headset permissions, and you can withdraw them at any time
+        in the headset settings.
+      </p>
+
+      <h2>How long we keep data</h2>
+      <ul>
+        <li>Usage events are deleted automatically after 90 days.</li>
+        <li>
+          The device record and the daily usage counts are kept while you use the app, and deleted on
+          request (see below).
+        </li>
+        <li>Camera images, video and voice are not stored on our servers.</li>
+      </ul>
+
+      <h2>How to delete your data</h2>
+      <p>
+        Every user, wherever they live, can ask us to delete their data, free of charge. To do so,
+        email <a href="mailto:daniel.oquelis@gmail.com">daniel.oquelis@gmail.com</a> with the subject
+        "Fashion Glass data deletion". Because we never store your name or email address, we may ask
+        you for details that help us find your record, such as when you last used the app. We will
+        delete your device record, usage counts and events within 30 days and confirm by email. We
+        may keep only what the law requires us to keep, and we will tell you if that applies.
+      </p>
+      <p>
+        To delete the data stored on your headset, uninstall Fashion Glass. To stop the app from
+        using the camera or microphone, revoke its permissions in the headset settings.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>
+        You have the right to access your data, to have it corrected or deleted, to restrict or
+        object to its processing, and to receive it in a portable format. Write to us at the address
+        above. You also have the right to lodge a complaint with a data protection supervisory
+        authority.
+      </p>
+
+      <h2>Children</h2>
+      <p>
+        Fashion Glass is intended for teens and adults (13 and older), in line with the age
+        requirements for Meta accounts. We do not knowingly collect data from children under 13.
+      </p>
+
+      <h2>Changes to this policy</h2>
+      <p>
+        We will update this page when the app changes how it uses data, and change the date at the
+        top. Significant changes will also be announced in the app or on its store page.
+      </p>
+    </main>
+  </body>
+</html>
