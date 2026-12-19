@@ -1,10 +1,17 @@
-import { useEffect, useRef, useState } from "react"
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react"
 import {
   ArrowUpRight,
   ArrowRight,
   ChevronLeft,
   ChevronRight,
   GitFork,
+  Trophy,
   MapPin,
   MousePointer2,
   Play,
@@ -18,6 +25,7 @@ import { openSource, products } from "@/data/projects"
 import { useRepoStats } from "@/hooks/useRepoStats"
 import avatar from "@/assets/avatar.webp"
 import scan from "./scan.mp4"
+import { ObjectSketch } from "./ObjectSketch"
 import { drawCloud } from "./cloud"
 import film from "./typing.mp4"
 import "./studio.css"
@@ -26,6 +34,7 @@ import "./studio.css"
 const objects = [
   {
     id: "work",
+    accent: "#91d7ff",
     label: "Projects",
     object: "Monitor",
     x: 65,
@@ -35,6 +44,7 @@ const objects = [
   },
   {
     id: "xr",
+    accent: "#c2aaff",
     label: "XR demos",
     object: "Headset",
     x: 11,
@@ -44,6 +54,7 @@ const objects = [
   },
   {
     id: "awards",
+    accent: "#ffca74",
     label: "Awards",
     object: "Trophy",
     x: 49,
@@ -53,6 +64,7 @@ const objects = [
   },
   {
     id: "code",
+    accent: "#70ebcf",
     label: "Open source",
     object: "Laptop",
     x: 64,
@@ -62,6 +74,7 @@ const objects = [
   },
   {
     id: "print",
+    accent: "#86e1fa",
     label: "3D printing",
     object: "Printer",
     x: 33,
@@ -71,6 +84,7 @@ const objects = [
   },
   {
     id: "peru",
+    accent: "#ffac89",
     label: "My roots",
     object: "Perú",
     x: 19,
@@ -80,6 +94,7 @@ const objects = [
   },
   {
     id: "berlin",
+    accent: "#ffcf85",
     label: "Life in Berlin",
     object: "Berlin",
     x: 30.3,
@@ -89,6 +104,7 @@ const objects = [
   },
   {
     id: "film",
+    accent: "#aabaff",
     label: "Behind the desk",
     object: "Original footage",
     x: 91,
@@ -114,6 +130,9 @@ function Repositories() {
             target="_blank"
             rel="noreferrer"
           >
+            <span className="entry-icon">
+              <p.icon />
+            </span>
             <div>
               <strong>{p.title}</strong>
               <small>
@@ -139,10 +158,15 @@ function Details({ id }: { id: DeskObject["id"] }) {
         <div className="entries">
           {products.map(p => {
             const content = (
-              <div>
-                <strong>{p.title}</strong>
-                <p>{p.description}</p>
-              </div>
+              <>
+                <span className="entry-icon">
+                  <p.icon />
+                </span>
+                <div>
+                  <strong>{p.title}</strong>
+                  <p>{p.description}</p>
+                </div>
+              </>
             )
             return p.url ? (
               <a key={p.title} href={p.url} target="_blank" rel="noreferrer">
@@ -163,8 +187,8 @@ function Details({ id }: { id: DeskObject["id"] }) {
           {highlights.map(h => (
             <div key={h.title}>
               <div>
-                <small>
-                  {h.date} · {h.result}
+                <small className="result">
+                  <Trophy /> {h.result} · {h.date}
                 </small>
                 <strong>{h.title}</strong>
                 <p>
@@ -282,23 +306,50 @@ function ObjectPanel({
   select: (item: DeskObject) => void
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const card = useRef<HTMLElement>(null)
+  const previousHeight = useRef(0)
+  const [closing, setClosing] = useState(false)
   const index = objects.indexOf(item)
-  useEffect(() => {
+  const left = item.x > 50
+  const dismiss = () => setClosing(true)
+  useLayoutEffect(() => {
     const panel = dialog.current!
     panel.showModal()
     return () => panel.close()
   }, [])
-  const step = (direction: number) =>
+  useLayoutEffect(() => {
+    const panel = card.current!
+    const from = previousHeight.current
+    if (!from || matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const resize = panel.animate(
+      [{ height: from + "px" }, { height: panel.offsetHeight + "px" }],
+      { duration: 380, easing: "cubic-bezier(.22, 1, .36, 1)" }
+    )
+    return () => resize.cancel()
+  }, [item])
+
+  function step(direction: number) {
+    if (closing) return
+    previousHeight.current = card.current!.offsetHeight
     select(objects[(index + direction + objects.length) % objects.length])
+  }
   const next = objects[(index + 1) % objects.length]
   return (
     <dialog
       ref={dialog}
       aria-labelledby="detail-title"
-      data-side={item.x > 50 ? "left" : "right"}
-      onCancel={close}
+      data-side={left ? "left" : "right"}
+      data-closing={closing}
+      style={{ "--accent": item.accent } as CSSProperties}
+      onCancel={e => {
+        e.preventDefault()
+        dismiss()
+      }}
+      onAnimationEnd={e => {
+        if (e.animationName === "desk-out") close()
+      }}
       onClick={e => {
-        if (e.target === dialog.current) close()
+        if (e.target === dialog.current) dismiss()
       }}
       onKeyDown={e => {
         if (e.target instanceof HTMLVideoElement) return
@@ -306,31 +357,50 @@ function ObjectPanel({
         if (e.key === "ArrowLeft") step(-1)
       }}
     >
-      <article>
-        <header>
+      <div className="tracer" key={item.id} aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path
+            d={`M${item.x} ${item.y} C50 ${item.y} 50 50 ${left ? 34 : 66} 50 H${left ? 4 : 96}`}
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+        <span
+          className="pin"
+          style={{ left: item.x + "%", top: item.y + "%" }}
+        />
+      </div>
+      <article ref={card}>
+        <button className="dismiss" aria-label="Back to desk" onClick={dismiss}>
+          <X />
+        </button>
+        <header key={`title-${item.id}`}>
           <span>{item.object}</span>
-          <button aria-label="Back to desk" onClick={close}>
-            <X />
-          </button>
-        </header>
-        <div className="body" key={item.id}>
           <h2 id="detail-title" aria-live="polite">
             {item.label}
           </h2>
+          <ObjectSketch id={item.id} />
+        </header>
+        <div className="body" key={`detail-${item.id}`}>
           <Details id={item.id} />
         </div>
         <footer>
           <button onClick={() => step(-1)} aria-label="Previous object">
             <ChevronLeft />
           </button>
-          <span>
-            {index + 1} / {objects.length}
+          <span
+            className="progress"
+            role="img"
+            aria-label={`Object ${index + 1} of ${objects.length}`}
+          >
+            {objects.map(object => (
+              <i key={object.id} data-active={object === item} />
+            ))}
           </span>
           <button
             onClick={() => step(1)}
             aria-label={`Next object: ${next.label}`}
           >
-            {next.label}
+            <span key={next.id}>{next.label}</span>
             <ChevronRight />
           </button>
         </footer>
@@ -548,7 +618,7 @@ export function Studio() {
           </label>
         </div>
       </div>
-      <nav aria-label="Desk objects">
+      <nav aria-label="Desk objects" data-open={!!selected}>
         <div className="browse">
           <button onClick={() => browse(-1)} aria-label="Previous desk object">
             <ChevronLeft />

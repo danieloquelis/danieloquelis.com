@@ -1,6 +1,10 @@
 import {
   AudioLines,
   Box,
+  FileText,
+  Cuboid,
+  MessagesSquare,
+  ImagePlay,
   ScanEye,
   ScanFace,
   ScreenShare,
@@ -16,23 +20,27 @@ export const products = [
     title: "Boomin’Resume",
     description: "Tailor a CV to a job description with AI.",
     image: resume,
+    icon: FileText,
     url: "https://boominresume.com",
   },
   {
     title: "PaintableMoments",
     description: "Turn a photo into a 3D figurine kit to paint at home.",
     image: moments,
+    icon: Cuboid,
     url: "https://paintablemoments.com",
   },
   {
     title: "Boomin’Reach",
     description: "Automate Instagram replies and direct messages.",
     image: reach,
+    icon: MessagesSquare,
   },
   {
     title: "Thumbnailed",
     description: "Generate YouTube thumbnails from video footage.",
     image: thumbnailed,
+    icon: ImagePlay,
   },
 ]
 
