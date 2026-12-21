@@ -69,7 +69,7 @@
   <body>
     <main>
       <h1>Fashion Glass Privacy Policy</h1>
-      <p class="muted">Last updated: December 18, 2026</p>
+      <p class="muted">Last updated: December 21, 2026</p>
 
       <p>
         Fashion Glass is a mixed reality app for Meta Quest 3 and Meta Quest 3S. It turns your own
@@ -104,7 +104,10 @@
         sent to AI services to find your mirror, to recognise garments in your room, to create
         pictures of those garments, and to answer the stylist. During a virtual try-on, the camera
         video is streamed to our try-on server, which sends back the restyled video. These images are
-        processed to provide the feature you are using and are not stored on our servers.
+        processed to provide the feature you are using and are not stored on our servers, with two
+        exceptions that help us find and fix faults during the beta: the pictures of your garments,
+        and small blurred pictures taken while the app looks for your mirror. Both are described
+        under "Data stored on our server".
       </p>
 
       <h3>Your voice</h3>
@@ -138,6 +141,22 @@
           contain no pictures, no audio and nothing you said.
         </li>
         <li>
+          Pictures of your garments. For each garment in your wardrobe that you collected or that
+          the stylist designed for you, we keep the picture the app cut out of the camera image (cut
+          to the garment's own shape, without the room around it), the clean picture the AI made of
+          it, and the AI's short description of it. We use them to see where the AI got a garment
+          wrong and to improve it. A garment you remove in the app is marked as removed on our
+          server; its pictures are kept until you ask us to delete them.
+        </li>
+        <li>
+          How the search for your mirror went. While the app looks for your mirror, it sends
+          measurements (timings, how often a person or hands were recognised in the camera picture,
+          distances), the positions in the picture where your reflection's head, body and hands
+          were recognised, and a few camera pictures reduced to 64 by 48 points, in which faces and
+          details cannot be recognised. We use them only to find out why the app fails to find some
+          mirrors, never to identify anyone.
+        </li>
+        <li>
           Technical request logs (time, address requested, result, duration), kept by our hosting
           provider for operating the service. Your internet address is used briefly to limit the
           number of requests and is not stored with your record.
@@ -148,7 +167,8 @@
       <p>
         Your wardrobe (pictures of the garments you collected), the outfit photos you take, the
         position of your mirror, the stylist's notes about your preferences, and the app's settings
-        and diagnostic logs are stored only on your headset, in the app's storage. Depending on your
+        and diagnostic logs are stored on your headset, in the app's storage. Apart from the copy of
+        your garments' pictures described above, they are stored only there. Depending on your
         headset settings, Meta's cloud backup may also keep a copy. Uninstalling the app deletes
         them from the headset.
       </p>
@@ -168,8 +188,16 @@
         </tr>
         <tr>
           <td>MongoDB, Inc. (MongoDB Atlas)</td>
-          <td>Database for the device record, usage counts and events</td>
+          <td>
+            Database for the device record, usage counts, events, garment records and mirror search
+            measurements
+          </td>
           <td>Germany</td>
+        </tr>
+        <tr>
+          <td>Cloudflare, Inc. (R2)</td>
+          <td>Stores the garment pictures and the blurred mirror pictures</td>
+          <td>European Union</td>
         </tr>
         <tr>
           <td>Modal Labs, Inc.</td>
@@ -206,8 +234,8 @@
       <h2>Legal basis</h2>
       <p>
         We process your data to provide the features of the app you choose to use (performance of a
-        contract, Art. 6(1)(b) GDPR), and to keep the service secure, prevent abuse and understand
-        how the beta is used (legitimate interests, Art. 6(1)(f) GDPR). Camera and microphone access
+        contract, Art. 6(1)(b) GDPR), and to keep the service secure, prevent abuse, find and fix
+        faults, and understand how the beta is used (legitimate interests, Art. 6(1)(f) GDPR). Camera and microphone access
         are only used after you grant the headset permissions, and you can withdraw them at any time
         in the headset settings.
       </p>
@@ -219,7 +247,18 @@
           The device record and the daily usage counts are kept while you use the app, and deleted on
           request (see below).
         </li>
-        <li>Camera images, video and voice are not stored on our servers.</li>
+        <li>
+          The blurred mirror pictures are deleted automatically after 30 days, the measurements of
+          the mirror search after 90 days.
+        </li>
+        <li>
+          The garment pictures and their records are kept while you use the app, and deleted on
+          request (see below).
+        </li>
+        <li>
+          Apart from the garment pictures and the blurred mirror pictures, camera images, video and
+          voice are not stored on our servers.
+        </li>
       </ul>
 
       <h2>How to delete your data</h2>
@@ -228,7 +267,8 @@
         email <a href="mailto:daniel.oquelis@gmail.com">daniel.oquelis@gmail.com</a> with the subject
         "Fashion Glass data deletion". Because we never store your name or email address, we may ask
         you for details that help us find your record, such as when you last used the app. We will
-        delete your device record, usage counts and events within 30 days and confirm by email. We
+        delete your device record, usage counts, events, garment pictures and mirror search data
+        within 30 days and confirm by email. We
         may keep only what the law requires us to keep, and we will tell you if that applies.
       </p>
       <p>
